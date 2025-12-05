@@ -1,0 +1,105 @@
+═══════════════════════════════════════════════════════════════
+  CONFIGURATION EMAILJS POUR LE FORMULAIRE D'INSCRIPTION
+═══════════════════════════════════════════════════════════════
+
+📧 Email de destination: sadissalia24@gmail.com
+
+ÉTAPES DE CONFIGURATION:
+─────────────────────────────────────────────────────────────
+
+1. CRÉER UN COMPTE EMAILJS
+   • Allez sur: https://www.emailjs.com/
+   • Cliquez sur "Sign Up" et créez un compte gratuit
+   • Connectez-vous à votre compte
+
+2. AJOUTER UN SERVICE EMAIL
+   • Dans le dashboard, allez dans "Email Services"
+   • Cliquez sur "Add New Service"
+   • Choisissez Gmail (ou un autre service)
+   • Connectez votre compte Gmail (sadissalia24@gmail.com)
+   • Notez votre SERVICE ID (ex: service_abc123)
+
+3. CRÉER UN TEMPLATE EMAIL
+   • Allez dans "Email Templates"
+   • Cliquez sur "Create New Template"
+   • Utilisez ce template:
+
+   ─────────────────────────────────────────────
+   Subject: 🎉 Nouvelle Inscription - Maradi Digital Pro
+   
+   Content:
+   Bonjour,
+
+   Une nouvelle inscription a été enregistrée sur Maradi Digital Pro !
+
+   📋 DÉTAILS DE L'INSCRIPTION:
+   ─────────────────────────────────────────
+   👤 Nom complet: {{from_name}}
+   📱 WhatsApp: {{whatsapp}}
+   💼 Activité: {{activity}}
+   📍 Lieu: {{location}}
+   🌐 Site vitrine souhaité: {{want_website}}
+   📢 Comment nous a connu: {{how_known}}
+   📅 Date d'inscription: {{submission_date}}
+   ─────────────────────────────────────────
+
+   Cordialement,
+   Système Maradi Digital Pro
+   ─────────────────────────────────────────
+   
+   • Sauvegardez et notez votre TEMPLATE ID (ex: template_xyz789)
+
+4. RÉCUPÉRER LA CLÉ PUBLIQUE
+   • Allez dans "Account" → "General"
+   • Copiez votre PUBLIC KEY (ex: Abc123XyZ456)
+
+5. METTRE À JOUR LE CODE
+   • Ouvrez: src/components/RegistrationForm.tsx
+   • Remplacez les valeurs suivantes (ligne ~30-33):
+     
+     'YOUR_SERVICE_ID'   → Votre Service ID
+     'YOUR_TEMPLATE_ID'  → Votre Template ID
+     'YOUR_PUBLIC_KEY'   → Votre clé publique
+
+   Exemple:
+   await emailjs.send(
+     'service_abc123',
+     'template_xyz789',
+     templateParams,
+     'Abc123XyZ456'
+   );
+
+6. TESTER LE FORMULAIRE
+   • Lancez l'application: npm run dev
+   • Allez sur la page d'inscription
+   • Remplissez et soumettez le formulaire
+   • Vérifiez votre email sadissalia24@gmail.com
+
+═══════════════════════════════════════════════════════════════
+
+📌 NOTES IMPORTANTES:
+
+✅ Le plan gratuit EmailJS permet:
+   - 200 emails par mois
+   - Parfait pour démarrer
+
+✅ Les emails seront envoyés directement à: sadissalia24@gmail.com
+
+✅ Chaque soumission du formulaire enverra automatiquement:
+   - Nom complet
+   - Numéro WhatsApp
+   - Activité
+   - Lieu (Marché/Quartier)
+   - Souhait de site vitrine
+   - Comment ils ont connu le projet
+   - Date et heure d'inscription
+
+⚠️  IMPORTANT: Ne partagez jamais vos clés publiques/privées sur GitHub
+    ou dans des dépôts publics!
+
+═══════════════════════════════════════════════════════════════
+
+Pour toute question, consultez la documentation:
+https://www.emailjs.com/docs/
+
+═══════════════════════════════════════════════════════════════
